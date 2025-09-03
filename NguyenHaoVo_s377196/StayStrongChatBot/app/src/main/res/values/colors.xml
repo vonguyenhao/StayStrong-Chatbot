@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="ssb_primary">#2F6F5E</color>
+    <color name="ssb_primary_text">#FFFFFF</color>
+    <color name="ssb_surface">#FFF8F3E7</color>
+    <color name="ssb_link">#2A7AE2</color>
+</resources>

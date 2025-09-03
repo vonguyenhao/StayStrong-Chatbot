@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Stay Strong ChatBot</string>
+    <string name="open_chatbot">Open Chatbot</string>
+    <string name="change_mood">Mood</string>
+</resources>
