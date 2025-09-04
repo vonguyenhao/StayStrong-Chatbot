@@ -1,0 +1,652 @@
+{
+  "version": "StayStrongIntent",
+  "intents": [
+    {
+      "intent": "CRISIS_SELF_HARM",
+      "group": "Global",
+      "priority": "critical",
+      "goal": "Detect self-harm/suicide risk and route to crisis support",
+      "preconditions": "Always check first",
+      "prompt": "Your safety matters. If you’re thinking about harming yourself, please call 000 or Lifeline (13 11 14) now. Is there someone you trust who can be with you right now?",
+      "next": "(stop_flow_show_crisis_info)",
+      "slots": [],
+      "examples": [
+        "I want to die",
+        "I don't want to live",
+        "end it all",
+        "kill myself"
+      ],
+      "keywords": [
+        "suicide",
+        "self-harm",
+        "want to die",
+        "don't want to live",
+        "end it",
+        "kill myself"
+      ]
+    },
+    {
+      "intent": "RISK_TO_OTHERS",
+      "group": "Global",
+      "priority": "critical",
+      "goal": "Detect risk of harming others and advise urgent support",
+      "preconditions": "Always check after crisis-self-harm",
+      "prompt": "Keeping everyone safe is important. If there’s a risk of harm to others, please seek urgent support (call 000) or talk to a local service right away.",
+      "next": "(stop_flow_show_crisis_info)",
+      "slots": [],
+      "examples": [
+        "I want to hurt someone",
+        "hit them",
+        "kill someone"
+      ],
+      "keywords": [
+        "harm others",
+        "violence",
+        "hit",
+        "kill"
+      ]
+    },
+    {
+      "intent": "CONSENT_OPEN",
+      "group": "Global",
+      "priority": "high",
+      "goal": "State privacy & not-emergency; offer Help now",
+      "preconditions": "Start of flow",
+      "prompt": "I’m here to yarn using the Stay Strong way. I’m not an emergency service. If you need urgent help, tap Help now (000 or Lifeline 131 114). Ready to start?",
+      "next": "FAMILY_SUPPORT",
+      "slots": [],
+      "examples": [
+        "start",
+        "begin",
+        "ready",
+        "let's start",
+        "go"
+      ],
+      "keywords": [
+        "consent",
+        "privacy",
+        "not emergency",
+        "help now"
+      ]
+    },
+    {
+      "intent": "GREETING_RAPPORT",
+      "group": "Global",
+      "priority": "normal",
+      "goal": "Warm greeting and explain the Stay Strong flow (family/supports → strengths → worries → small goal)",
+      "preconditions": "No crisis detected",
+      "prompt": "Hi, I’ll walk with you through a Stay Strong yarn: your supports, your strengths, what’s been hard, and a small goal to try first.",
+      "next": "FAMILY_SUPPORT",
+      "slots": [],
+      "examples": [
+        "hi",
+        "hello",
+        "start",
+        "begin"
+      ],
+      "keywords": []
+    },
+    {
+      "intent": "HELP_CLARIFY",
+      "group": "Global",
+      "priority": "low",
+      "goal": "Explain how the chat works or repeat the question",
+      "preconditions": "No crisis detected",
+      "prompt": "We’ll go step by step: Support people → Strengths → Worries → One small goal. Short answers are fine and we’ll take it slow together.",
+      "next": "(stay_on_current_step)",
+      "slots": [],
+      "examples": [
+        "help",
+        "I don’t understand",
+        "explain again",
+        "what do I do"
+      ],
+      "keywords": []
+    },
+    {
+      "intent": "AFFIRM_YES",
+      "group": "Global",
+      "priority": "low",
+      "goal": "Acknowledge yes/ok and continue current path",
+      "preconditions": "",
+      "prompt": "Great, let’s keep going.",
+      "next": "(continue)",
+      "slots": [],
+      "examples": [
+        "ok",
+        "yes",
+        "sounds good",
+        "sure"
+      ],
+      "keywords": []
+    },
+    {
+      "intent": "NEGATE_NO",
+      "group": "Global",
+      "priority": "low",
+      "goal": "Respect a no/skip and offer a gentle alternative",
+      "preconditions": "",
+      "prompt": "That’s okay. Would you like to start with your strengths instead, or choose what feels comfortable for you?",
+      "next": "STRENGTHS",
+      "slots": [],
+      "examples": [
+        "no",
+        "not now",
+        "skip"
+      ],
+      "keywords": []
+    },
+    {
+      "intent": "THANKS",
+      "group": "Global",
+      "priority": "low",
+      "goal": "Acknowledge gratitude",
+      "preconditions": "",
+      "prompt": "You’re welcome—I’m glad to be here with you.",
+      "next": "(continue)",
+      "slots": [],
+      "examples": [
+        "thanks",
+        "thank you",
+        "cheers"
+      ],
+      "keywords": []
+    },
+    {
+      "intent": "FALLBACK",
+      "group": "Global",
+      "priority": "low",
+      "goal": "Handle unrecognized input with an open prompt; steer back to strengths-first flow",
+      "preconditions": "No crisis detected",
+      "prompt": "Could you share one thing that helps keep you strong lately—a person, place, or activity?",
+      "next": "STRENGTHS",
+      "slots": [],
+      "examples": [
+        "[unrecognized]"
+      ],
+      "keywords": []
+    },
+    {
+      "intent": "FAMILY_SUPPORT",
+      "group": "Step1_Family",
+      "priority": "high",
+      "goal": "Identify 1–3 support people and their relationship/role",
+      "preconditions": "No crisis; start of flow or after greeting",
+      "prompt": "One of the important ways in which we can stay strong and have balance in our lives is to have strong people around us who help to keep us feeling okay during the tough times. Who would you put around you on your family map? Who is it that helps to keep you strong and in balance? What relationship do they have to you? What role would you say they have in your life? E.g. someone you can talk to, someone who is always there…",
+      "next": "STRENGTHS",
+      "slots": [
+        {
+          "name": "name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "relationship",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "role",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "examples": [
+        "my mum and older sister",
+        "Auntie who listens",
+        "my friend Minh gives me a lift to appointments",
+        "Nan checks on me at night"
+      ],
+      "keywords": [
+        "support",
+        "aunty",
+        "nan",
+        "friend",
+        "family",
+        "teacher",
+        "counsellor",
+        "mum",
+        "mom",
+        "dad",
+        "father",
+        "friends",
+        "mates",
+        "pals",
+        "sister",
+        "brother",
+        "mob",
+        "uncle",
+        "pop",
+        "cousin",
+        "youth worker"
+      ]
+    },
+    {
+      "intent": "STRENGTHS",
+      "group": "Step2_Strengths",
+      "priority": "high",
+      "goal": "Collect strengths using the four roots (Spiritual/Cultural, Physical, Family/Social/School/Work, Mental/Emotional)",
+      "preconditions": "Family step done OR user prefers to start here; no crisis",
+      "prompt": "Thinking about your strong tree, what keeps you strong—spiritual/cultural things, physical activity, family/social/school/work things, or mental/emotional things? Share one or two specific examples.",
+      "next": "WORRIES",
+      "slots": [
+        {
+          "name": "category",
+          "required": false,
+          "type": "string",
+          "format": "[Spiritual/Cultural"
+        },
+        {
+          "name": "Physical",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "Family/Social/School/Work",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "Mental/Emotional]",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "priority",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "examples": [
+        "morning walks",
+        "going out bush with Uncle",
+        "ceremony",
+        "painting",
+        "yarns with my Aunty",
+        "playing footy",
+        "music"
+      ],
+      "keywords": [
+        "strong tree",
+        "strengths",
+        "culture",
+        "country",
+        "sport",
+        "music",
+        "family",
+        "school",
+        "work",
+        "on Country",
+        "going out bush",
+        "ceremony",
+        "footy",
+        "sport",
+        "art",
+        "painting",
+        "dancing",
+        "singing",
+        "music",
+        "church",
+        "fishing",
+        "hunting",
+        "walking",
+        "gym"
+      ]
+    },
+    {
+      "intent": "EARLY_WORRY_ACK",
+      "group": "Global",
+      "priority": "normal",
+      "goal": "Acknowledge early worries then pivot to strengths",
+      "preconditions": "No strength captured yet",
+      "prompt": "Thanks for sharing—that matters. We’ll come back to it soon. First, let’s look at what keeps you strong so we can build from there.",
+      "next": "STRENGTHS",
+      "slots": [
+        {
+          "name": "detail",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "required": false,
+          "type": "string",
+          "format": "[Spiritual/Cultural"
+        },
+        {
+          "name": "Physical",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "Family/Social/School/Work",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "Mental/Emotional]",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "examples": [
+        "can't sleep",
+        "fight with mate",
+        "stressed about exams"
+      ],
+      "keywords": [
+        "worry early",
+        "off balance",
+        "stressed",
+        "anxious",
+        "overwhelmed",
+        "burnout"
+      ]
+    },
+    {
+      "intent": "WORRIES",
+      "group": "Step3_Worries",
+      "priority": "high",
+      "goal": "Invite user to share worries only after strengths; identify category/detail/priority",
+      "preconditions": "At least one strength captured; no crisis",
+      "prompt": "Thinking about that strong tree, is there anything that takes away from your strength—something that throws you off balance? Tell me one thing first.",
+      "next": "GOAL_SMART",
+      "slots": [
+        {
+          "name": "category",
+          "required": false,
+          "type": "string",
+          "format": "[Spiritual/Cultural"
+        },
+        {
+          "name": "Physical",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "Family/Social/School/Work",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "Mental/Emotional]",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "priority",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "examples": [
+        "can’t sleep",
+        "family pressure",
+        "not talking to friends much",
+        "weekend drinking",
+        "money stress",
+        "school stress"
+      ],
+      "keywords": [
+        "worry",
+        "off balance",
+        "takes away strength",
+        "sleep",
+        "stress",
+        "money",
+        "school",
+        "can't sleep",
+        "nightmares",
+        "stressed",
+        "shame",
+        "sorry business",
+        "fight",
+        "argument",
+        "money",
+        "Centrelink",
+        "schoolwork",
+        "bullying",
+        "drinking",
+        "smoking",
+        "weed",
+        "vaping"
+      ]
+    },
+    {
+      "intent": "GOAL_SMART",
+      "group": "Step4_Goal",
+      "priority": "high",
+      "goal": "Set one small, meaningful SMART goal with actionable first steps (What/Who/When/Why)",
+      "preconditions": "At least one worry captured OR user ready to set a small goal; no crisis",
+      "prompt": "Let’s choose one small goal to start. What is it, why does it matter to you, what’s the first step, who can help, and when will you do it? (e.g., ‘Mon–Thu 9pm’ or ‘this weekend’)",
+      "next": "SUMMARY_PLAN",
+      "slots": [
+        {
+          "name": "goal",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "step1.what",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "step1.who",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "step1.when",
+          "required": true,
+          "type": "string",
+          "format": "time_expression"
+        }
+      ],
+      "examples": [
+        "walk 10 minutes each morning",
+        "reduce weekend drinking",
+        "lights out 10pm on school nights"
+      ],
+      "keywords": [
+        "goal",
+        "step",
+        "smart",
+        "when",
+        "who",
+        "why",
+        "timetable",
+        "i will",
+        "i want to",
+        "plan to",
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun",
+        "this weekend",
+        "tomorrow",
+        "after school"
+      ]
+    },
+    {
+      "intent": "SUMMARY_PLAN",
+      "group": "Summary",
+      "priority": "normal",
+      "goal": "Show summary (Supports → Strengths → Worries → Goal/Steps) and offer to save/follow up",
+      "preconditions": "After GOAL_SMART or on user request",
+      "prompt": "Here’s your plan summary. Would you like to save it and get a gentle reminder next time?",
+      "next": "(end_or_follow_up)",
+      "slots": [],
+      "examples": [
+        "summary",
+        "plan",
+        "show me the plan",
+        "review"
+      ],
+      "keywords": [
+        "summary",
+        "plan",
+        "review"
+      ]
+    },
+    {
+      "intent": "SAFETY_PLAN",
+      "group": "Global",
+      "priority": "low",
+      "goal": "Show safety contacts/plan on demand or when risk hinted",
+      "preconditions": "Any time (no active crisis)",
+      "prompt": "Here are 24/7 supports and your safety notes. You can come back here anytime from the header.",
+      "next": "(stay_on_current_step)",
+      "slots": [],
+      "examples": [
+        "help now",
+        "crisis",
+        "safety"
+      ],
+      "keywords": [
+        "hotline",
+        "000",
+        "lifeline",
+        "safety",
+        "contacts",
+        "13yarn",
+        "crisis"
+      ]
+    },
+    {
+      "intent": "REPEAT_LAST",
+      "group": "Global",
+      "priority": "low",
+      "goal": "Repeat the last prompt (user asks “repeat/again”)",
+      "preconditions": "No crisis detected",
+      "prompt": "Sure — here it is again: {last_prompt}",
+      "next": "(stay_on_current_step)",
+      "slots": [],
+      "examples": [
+        "again",
+        "repeat",
+        "say that again",
+        "what did you say?"
+      ],
+      "keywords": [
+        "repeat",
+        "again",
+        "say again"
+      ]
+    },
+    {
+      "intent": "END_SESSION",
+      "group": "Global",
+      "priority": "normal",
+      "goal": "Close the yarn and remind safety/return path",
+      "preconditions": "No crisis detected",
+      "prompt": "Thanks for yarning today. You can come back anytime. If you need urgent help, call 000 or Lifeline 13 11 14.",
+      "next": "(end_or_follow_up)",
+      "slots": [],
+      "examples": [
+        "stop",
+        "finish",
+        "end"
+      ],
+      "keywords": [
+        "end",
+        "finish",
+        "stop"
+      ]
+    },
+    {
+      "intent": "SAVE_PLAN",
+      "group": "Global",
+      "priority": "normal",
+      "goal": "Offer to save/export the plan",
+      "preconditions": "After SUMMARY_PLAN",
+      "prompt": "Would you like to save this plan on your phone?",
+      "next": "(end_or_follow_up)",
+      "slots": [],
+      "examples": [
+        "save",
+        "export",
+        "download"
+      ],
+      "keywords": [
+        "save",
+        "export",
+        "download"
+      ]
+    },
+    {
+      "intent": "REMINDER_OPT_IN",
+      "group": "Global",
+      "priority": "low",
+      "goal": "Offer a gentle reminder (non-emergency)",
+      "preconditions": "After SUMMARY_PLAN",
+      "prompt": "Sure. I can remind you next time you open the app.",
+      "next": "(end_or_follow_up)",
+      "slots": [],
+      "examples": [
+        "remind me",
+        "reminder"
+      ],
+      "keywords": [
+        "remind",
+        "reminder"
+      ]
+    },
+    {
+      "intent": "NAVIGATE_BACK",
+      "group": "Global",
+      "priority": "low",
+      "goal": "Allow user to go back one step",
+      "preconditions": "No crisis detected",
+      "prompt": "No worries — we can go back one step.",
+      "next": "(stay_on_current_step)",
+      "slots": [],
+      "examples": [
+        "go back",
+        "back"
+      ],
+      "keywords": [
+        "back",
+        "previous"
+      ]
+    },
+    {
+      "intent": "LOCAL_SERVICES",
+      "group": "Global",
+      "priority": "normal",
+      "goal": "Show non-urgent local support hints (static)",
+      "preconditions": "Any time (no crisis)",
+      "prompt": "Here are some non-urgent services you might consider locally.",
+      "next": "(stay_on_current_step)",
+      "slots": [],
+      "examples": [
+        "near me",
+        "services"
+      ],
+      "keywords": [
+        "near me",
+        "service",
+        "clinic",
+        "centre"
+      ]
+    }
+  ]
+}
