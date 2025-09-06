@@ -1,3 +1,11 @@
+/**
+ * EntryAdapter is a custom ArrayAdapter for displaying Entry objects in a ListView.
+ * It inflates a custom layout for each entry and formats the amount as currency,
+ * displaying a "+" sign for income and a "-" sign for expenses. The amount text color
+ * is also set based on whether the entry is income (green) or expense (red).
+ *
+ * @author Sharara Jahan Tiha
+ */
 package com.example.budgettracker;
 
 

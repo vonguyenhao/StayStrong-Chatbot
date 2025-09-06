@@ -1,3 +1,30 @@
+
+
+/**
+ * MainActivity is the main screen for the Budget Tracker app.
+ * <p>
+ * It allows users to add income and expense entries, view a summary of their finances,
+ * and persist data using SharedPreferences. Entries are displayed in a list, and users
+ * can remove entries with a long press.
+ * </p>
+ *
+ * Features:
+ * <ul>
+ *   <li>Add income or expense with description and amount</li>
+ *   <li>Display total income, expense, and balance</li>
+ *   <li>Persist entries locally using SharedPreferences</li>
+ *   <li>Remove entries via long press with confirmation dialog</li>
+ * </ul>
+ *
+ * UI Components:
+ * <ul>
+ *   <li>TextViews for summary (income, expense, balance)</li>
+ *   <li>RadioGroup for selecting entry type (income/expense)</li>
+ *   <li>EditTexts for amount and description</li>
+ *   <li>Button to add new entry</li>
+ *   <li>ListView to display all entries</li>
+ * </ul>
+ */
 package com.example.budgettracker;
 
 import androidx.appcompat.app.AlertDialog;
