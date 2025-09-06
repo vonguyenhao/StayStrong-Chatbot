@@ -1,3 +1,30 @@
+/**
+ * MainActivity handles user login.
+ * Users enter their name, password, and select a user type.
+ * If the password is correct, it opens Activity2 with user info.
+ */
+/**
+ * MainActivity is the entry point of the application.
+ * <p>
+ * This activity provides a login interface where users can enter their name, password,
+ * and select a user type from a spinner. Upon successful authentication, it navigates
+ * to Activity2, passing the user's name and type as extras.
+ * </p>
+ *
+ * Fields:
+ * <ul>
+ *   <li>spin - Spinner for selecting user type.</li>
+ *   <li>txtN - EditText for entering the user's name.</li>
+ *   <li>txtP - EditText for entering the user's password.</li>
+ * </ul>
+ *
+ * Methods:
+ * <ul>
+ *   <li>{@link #onCreate(Bundle)} - Initializes the UI components.</li>
+ *   <li>{@link #btnLogon(View)} - Handles the login button click, validates the password,
+ *       and starts Activity2 if authentication is successful.</li>
+ * </ul>
+ */
 package com.example.week_5;
 
 import androidx.appcompat.app.AppCompatActivity;

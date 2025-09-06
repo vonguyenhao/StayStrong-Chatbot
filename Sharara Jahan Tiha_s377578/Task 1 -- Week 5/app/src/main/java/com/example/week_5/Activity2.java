@@ -1,3 +1,12 @@
+/**
+ * Activity2 displays a welcome message to the user, allows generating a number of content lines,
+ * and provides a logout button to return to the main activity.
+ *
+ * Features:
+ * - Shows the logged-in user's name and type.
+ * - Lets the user enter a number to generate that many content lines.
+ * - Allows the user to log out and go back to the main screen.
+ */
 package com.example.week_5;
 
 import androidx.appcompat.app.AppCompatActivity;

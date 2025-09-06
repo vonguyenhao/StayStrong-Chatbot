@@ -1,3 +1,17 @@
+/**
+ * Instrumented test class for verifying the line count functionality in the MainActivity.
+ * 
+ * <p>This test simulates the following user actions:
+ * <ul>
+ *   <li>Selects "IT Support" from a dropdown menu.</li>
+ *   <li>Logs in by clicking the logon button.</li>
+ *   <li>Enters the number "3" into the input field for number of views.</li>
+ *   <li>Clicks the generate button to create views.</li>
+ *   <li>Asserts that the LinearLayout with id 'll' contains exactly 3 child views.</li>
+ * </ul>
+ * 
+ * <p>Uses Espresso for UI interactions and assertions.
+ */
 package com.example.week_5;
 
 import static androidx.test.espresso.Espresso.onView;
